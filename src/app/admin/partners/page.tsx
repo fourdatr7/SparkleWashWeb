@@ -1,0 +1,2 @@
+import {requirePermission,hasPermission} from '@/helpers/admin-auth.helper';import {PartnerManager} from '@/components/admin/partner-manager';
+export default async function PartnersPage(){try{const admin=await requirePermission('PARTNERS_READ');return <PartnerManager canWrite={hasPermission(admin,'PARTNERS_WRITE')} canReview={hasPermission(admin,'DOCUMENTS_REVIEW')}/>}catch{return <p className="rounded-xl bg-white p-6 text-slate-600">You do not have access to partner management.</p>}}

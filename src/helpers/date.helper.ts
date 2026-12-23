@@ -1,0 +1,1 @@
+export function parseInstant(value:string){const date=new Date(value);if(!Number.isFinite(date.getTime())||!/(Z|[+-]\d\d:\d\d)$/.test(value))throw new Error('Expected timestamp with timezone');return date}

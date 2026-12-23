@@ -1,0 +1,1 @@
+export type AdminRole='SUPER_ADMIN'|'OPS_MANAGER'|'FINANCE';

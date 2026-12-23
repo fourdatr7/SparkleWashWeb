@@ -1,0 +1,2 @@
+﻿import {db} from '@/models/db';import {ok,error} from '@/helpers/response.helper';
+export async function GET(){try{const r=await db.query(`SELECT id,name,description,duration_min,waterless,price_minor,currency FROM services WHERE active=true AND price_minor IS NOT NULL ORDER BY name,id LIMIT 200`);return ok({services:r.rows.map(s=>({...s,price_minor:Number(s.price_minor)}))})}catch{ return error('UNAVAILABLE','Services are temporarily unavailable',503)}}

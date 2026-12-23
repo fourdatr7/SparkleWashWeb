@@ -1,0 +1,3 @@
+import {z} from 'zod';
+export const partnerSchema=z.object({name:z.string().trim().min(2).max(120),phone:z.string().trim().min(7).max(25).regex(/^[+\d ()-]+$/),active:z.boolean(),water_tank:z.boolean(),equipment:z.string().trim().max(500),categories:z.array(z.enum(['HATCHBACK','SEDAN','SUV','LUXURY','EV','TWO_WHEELER'])).max(6),area_ids:z.array(z.string().uuid()).max(100),registration_city_id:z.string().trim().max(60).nullable().optional()}).strict();
+export const reviewSchema=z.object({status:z.enum(['VERIFIED','REJECTED']),note:z.string().trim().max(500)}).strict().refine(v=>v.status!=='REJECTED'||v.note.length>0,{message:'A rejection reason is required'});

@@ -1,0 +1,2 @@
+﻿import {isAllowedOrigin} from '@/helpers/origin.helper';import {requirePermission,type Permission} from '@/helpers/admin-auth.helper';
+export async function partnerAccess(request:Request,write=false,permission?:Permission){if(write&&!isAllowedOrigin(request.headers.get('origin'),process.env.NEXT_PUBLIC_APP_URL,process.env.NODE_ENV))throw new Error('Invalid origin');return requirePermission(permission??(write?'PARTNERS_WRITE':'PARTNERS_READ'))}

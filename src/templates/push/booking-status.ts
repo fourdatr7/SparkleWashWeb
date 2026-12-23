@@ -1,0 +1,1 @@
+export function bookingStatus(status:string){return {title:'Booking update',body:`Your booking status is ${status}.`}}

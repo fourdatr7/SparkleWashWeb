@@ -1,0 +1,18 @@
+﻿services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: sparklewash
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - sparklewash_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d sparklewash"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+volumes:
+  sparklewash_db:

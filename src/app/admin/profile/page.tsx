@@ -1,0 +1,2 @@
+﻿import {requireAdmin} from '@/helpers/admin-auth.helper';import {ProfileForm} from '@/components/admin/profile-form';
+export default async function ProfilePage(){const admin=await requireAdmin();return <><p className="text-xs font-bold uppercase tracking-widest text-teal-700">Account</p><h1 className="mt-2 text-3xl font-bold text-slate-900">My profile</h1><p className="mt-2 text-sm text-slate-500">Update your admin account details.</p><ProfileForm initialName={admin.name} initialEmail={admin.email}/></>}

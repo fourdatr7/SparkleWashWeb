@@ -1,0 +1,38 @@
+{
+  "name": "sparkle-wash-web",
+  "private": true,
+  "scripts": {
+    "test": "tsx --test src/lib/*.test.ts src/services/*.test.ts src/helpers/*.test.ts src/models/*.test.ts",
+    "dev": "next dev",
+    "build": "next build",
+    "seed": "node --env-file=.env --import tsx seed.ts",
+    "db:migrate": "node --env-file=.env db/migrate.cjs",
+    "db:migrate:partners": "node --env-file=.env db/migrate-partners.cjs",
+    "db:migrate:mobile": "node --env-file=.env db/migrate-mobile.cjs",
+    "db:migrate:mobile-apps": "node --env-file=.env db/migrate-mobile-apps.cjs",
+    "db:migrate:staff": "node --env-file=.env db/migrate-staff.cjs",
+    "db:migrate:partner-registration": "node --env-file=.env db/migrate-partner-registration.cjs",
+    "db:migrate:registration-cities": "node --env-file=.env db/migrate-registration-cities.cjs"
+  },
+  "dependencies": {
+    "next": "^15.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zod": "^3.23.8",
+    "pg": "^8.13.0",
+    "bcryptjs": "^2.4.3",
+    "jose": "^5.9.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "@types/pg": "^8.11.10",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/react-dom": "^19.0.0",
+    "tailwindcss": "^3.4.17",
+    "postcss": "^8.4.49",
+    "autoprefixer": "^10.4.20"
+  }
+}
