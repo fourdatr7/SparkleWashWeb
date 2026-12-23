@@ -1,0 +1,1 @@
+export function bookingConfirmed(id:string){return {subject:'Your booking is confirmed',text:`Booking ${id} is confirmed.`}}

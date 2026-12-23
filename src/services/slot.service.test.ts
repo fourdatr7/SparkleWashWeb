@@ -1,0 +1,3 @@
+import {test} from 'node:test';import {strict as assert} from 'node:assert';import {availableSlots} from './slot.service';
+test('excludes overlapping reservations and respects half-open boundaries',()=>{assert.deepEqual(availableSlots([{start:0,end:100}],[{start:30,end:50}],20,10,10),[{start:0,end:20},{start:50,end:70},{start:60,end:80},{start:70,end:90}])});
+test('rejects zero step',()=>assert.throws(()=>availableSlots([],[],10,0,0)));

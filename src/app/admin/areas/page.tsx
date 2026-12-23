@@ -1,0 +1,1 @@
+export default function Page(){return <><h2 className="text-3xl font-bold">Service areas</h2><p className="mt-4 text-slate-600">Geofences, hours, capacity and waterless restrictions.</p><p className="mt-4">Management tools are not connected yet.</p></>}

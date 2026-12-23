@@ -1,0 +1,4 @@
+import {NextRequest,NextResponse} from 'next/server';
+import {COOKIE,verifySession} from './helpers/auth.helper';
+export async function middleware(request:NextRequest){const path=request.nextUrl.pathname;if(path==='/admin/login')return NextResponse.next();try{const token=request.cookies.get(COOKIE)?.value;if(!token)throw new Error();await verifySession(token);return NextResponse.next()}catch{if(path.startsWith('/api/'))return NextResponse.json({error:{code:'UNAUTHORIZED',message:'Authentication required'},request_id:crypto.randomUUID()},{status:401});return NextResponse.redirect(new URL('/admin/login',request.url))}}
+export const config={matcher:['/admin/:path*','/api/v1/admin/:path*']};

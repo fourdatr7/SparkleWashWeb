@@ -1,0 +1,1 @@
+export function assertMinorUnits(value:number){if(!Number.isSafeInteger(value)||value<0)throw new Error('Invalid money amount');return value}

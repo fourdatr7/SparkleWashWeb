@@ -1,0 +1,1 @@
+export function partnerAssigned(id:string){return `A job has been assigned. Reference: ${id}`;}

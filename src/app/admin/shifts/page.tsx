@@ -1,0 +1,1 @@
+export default function Page(){return <><h2 className="text-3xl font-bold">Shifts</h2><p className="mt-4 text-slate-600">Weekly shifts, blackout dates and travel buffers.</p><p className="mt-4">Management tools are not connected yet.</p></>}

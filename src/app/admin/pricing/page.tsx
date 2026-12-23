@@ -1,0 +1,1 @@
+export default function Page(){return <><h2 className="text-3xl font-bold">Pricing</h2><p className="mt-4 text-slate-600">Fare rules, surge thresholds and pricing previews.</p><p className="mt-4">Management tools are not connected yet.</p></>}

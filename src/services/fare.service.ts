@@ -1,0 +1,1 @@
+export {calculateFare} from '../lib/fare';export type {FareInput} from '../lib/fare';
